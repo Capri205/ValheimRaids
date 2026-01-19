@@ -1,0 +1,10 @@
+# Config file for ValheimRaids
+#
+
+raidCheckInterval: 2400;
+raidChance: 0.2
+
+requireSurvivalMode: true
+disallowVehicles: true
+disallowSwimming: true
+disallowFlying: true

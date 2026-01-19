@@ -1,0 +1,88 @@
+forest_is_moving:
+  name: "The Forest is Moving"
+  type: "forest_is_moving"
+  durationSeconds: 120
+  endEventDespawn: true
+  cooldownSeconds: 3600
+
+  triggers:
+    - "advancement:minecraft:story/upgrade_tools"
+    - "advancement:minecraft:adventure/kill_a_mob"
+    - "biome:minecraft:forest"
+    - "biome:minecraft:birch_forest"
+    - "biome:minecraft:dark_forest"
+    - "biome:minecraft:flower_forest"
+    - "biome:minecraft:old_growth_birch_forest"
+    - "biome:minecraft:wooded_badlands"
+    - "biome:minecraft:pale_garden"
+
+  mobs:
+    - type: "greydwarf"
+      name: "Greydwarf"
+      entityType: "ZOMBIE"
+      tier: 1
+      healthRange: "0.2-0.4"
+      speedRange: "0.75-1.0"
+      damageRange: "0.2-0.4"
+    - type: "greydwarf"
+      name: "Greydwarf"
+      entityType: "ZOMBIE"
+      tier: 2
+      healthRange: "0.4-0.6"
+      speedRange: "1.0-1.25"
+      damageRange: "0.4-0.7"
+      effects:
+        - "DAMAGE_RESISTANCE:0"
+    - type: "greydwarf_brute"
+      name: "Greydwarf Brute"
+      entityType: "HUSK"
+      tier: 3
+      healthRange: "0.6–1.2"
+      speedRange: "0.8-1.0"
+      damageRange: "0.7-1.2"
+
+  waves:
+    - count: 6
+      delayTicks: 0
+      maxActiveMobs: 4
+      spawnCooldownTicks: 40
+      mobTier: 1
+      adaptiveDelay: true
+    - count: 5
+      delayTicks: 800
+      maxActiveMobs: 5
+      spawnCooldownTicks: 40
+      mobTier: 2
+      adaptiveDelay: true
+    - count: 4
+      delayTicks: 1000
+      maxActiveMobs: 6
+      spawnCooldownTicks: 30
+      mobTier: 3
+      adaptiveDelay: true
+
+  behaviors:
+    doorBreaker: true
+    doorHitCooldownMs: 2000
+    doorDamagePerHit: 0.25
+    defaultDoorDurability: 5
+    doorDurability:
+      OAK_DOOR: 5.0
+      BIRCH_DOOR: 4.0
+      IRON_DOOR: 10.0
+      COPPER_DOOR: 8.0
+      WAXED_EXPOSED_COPPER_DOOR: 7.0
+
+  rewards:
+    scaleWithKillRate: true
+    biasBoost: 0.3
+    biasMultiplier: 0.6
+    drops:
+      - type: "item"
+        material: "COOKED_BEEF"
+        amount: 10
+      - type: "item"
+        material: "IRON_INGOT"
+        amount: 5
+    experience:
+      amount: 200

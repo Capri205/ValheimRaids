@@ -1,0 +1,162 @@
+TODO:
+🔲 Config & Loading
+[x] Extract default event files from JAR on first run
+[x] Parse nested config sections correctly (forest_is_moving: block)
+[x] Match trigger strings like gear:stone in RaidTriggerFactory
+[ ] Add support for type: field in config to dispatch different event classes
+[ ] Validate config fields during load (e.g., missing mobs, invalid biome keys)
+
+🔲 Mob System
+[x] Implement MobFactory.spawnMob(String type, Location loc)
+[x] Add support for config-driven mob definitions (e.g., health, effects, name)
+[x] Tag mobs with PersistentDataContainer for tracking origin
+
+🔲 Trigger System
+[x] Support biome: and gear: triggers
+[x] Player gamemode check - survival
+[x] Add cooldown tracking per event (use cooldownSeconds)
+[ ] Per player cooldown also
+[x] Minecraft event trigger - monster hunter, stone age etc
+[ ] Add GearTierTrigger that dynamically checks item materials
+[ ] Add time: or weather: triggers (e.g., night-only raids)
+
+🔲 Event Lifecycle
+[x] Prevent retriggering while event is running
+[x] Respawn mobs on death if below maxMobs
+[ ] Add boss phase or escalation logic
+[ ] Add ambient effects (e.g., fog, music, particles)
+[x] Prevent sleeping during active raid events (e.g., via PlayerBedEnterEvent)
+[ ] Add RaidEventLifecycleListener interface for start/stop hooks and ambient effects
+
+🔲 Rewards System
+[x] Parse rewards: block from config
+[x] Implement RewardFactory to drop items and XP
+[x] Add support for chance-based drops and scaling rewards
+
+🔲 Debug & Logging
+[x] Add logging to canTrigger(), start(), and scheduler loop
+[ ] Add debug mode toggle in main config
+
+Mob waves *needs updating
+count	Total mobs to spawn in this wave
+delayTicks	Minimum delay before this wave starts.	Used as base delay
+maxActiveMobs	Cap for concurrent mobs during this wave.	Prevents mob overload
+spawnCooldownTicks	Delay between individual mob spawns.	Smooth pacing
+mobTier	Difficulty tier for mob selection.	Enables escalation
+adaptiveDelay	Whether to delay wave if player is overwhelmed.	Ties into active mob count
+
+Valheim events:
+
+1. Eikthyr Rallies the Creatures of the Forest
+   - Trigger: "Eikthyr rallies the creatures of the forest."
+   - End: "The creatures are calming down."
+   - Mobs: Boars, Necks
+   - Occurs: Before defeating Eikthyr
+
+2. The Forest is Moving...
+   - Trigger: "The forest is moving..."
+   - End: "The forest rests again."
+   - Mobs: Greydwarfs, Greydwarf Brutes, Greydwarf Shamans
+   - Occurs: After Eikthyr, before The Elder
+
+3. A Foul Smell from the Swamp...
+   - Trigger: "A foul smell from the swamp..."
+   - End: "The smell is gone."
+   - Mobs: Draugr, Skeletons
+   - Occurs: After The Elder, before Bonemass
+
+4. A Cold Wind Blows from the Mountains...
+   - Trigger: "A cold wind blows from the mountains."
+   - End: "The cold wind is gone."
+   - Mobs: Drakes
+   - Occurs: After Bonemass, before Moder
+
+5. The Horde is Attacking!
+   - Trigger: "The horde is attacking!"
+   - End: "The horde is retreating."
+   - Mobs: Fulings, Fuling Berserkers, Fuling Shamans
+   - Occurs: After Moder, before Yagluth
+
+6. The Ground is Shaking...
+   - Trigger: "The ground is shaking."
+   - End: "The shakes start to fade."
+   - Mobs: Trolls
+   - Occurs: After The Elder and killing a Troll
+
+7. You are Being Hunted...
+   - Trigger: "You are being hunted."
+   - End: "The hunt is over."
+   - Mobs: Wolves
+   - Occurs: After killing a Wolf (post-Bonemass)
+
+8. There's a Smell of Sulfur in the Air...
+   - Trigger: "There's a smell of sulfur in the air..."
+   - End: "The smell is fading."
+   - Mobs: Surtlings
+   - Occurs: After Bonemass and killing a Surtling
+
+9. A Skeleton Surprise!
+   - Trigger: "A skeleton surprise!"
+   - End: "Skeletons are tired of fighting."
+   - Mobs: Skeletons, Rancid remains
+   - Occurs: After Bonemass
+
+10. A Foul Smell from the Swamp... (Blobs)
+    - Trigger: "A foul smell from the swamp..."
+    - End: "The smell is gone."
+    - Mobs: Blobs, Oozers
+    - Occurs: After Bonemass
+
+11. You Feel a Chill Down Your Spine...
+    - Trigger: "You feel a chill down your spine..."
+    - End: "They have been banished, for now..."
+    - Mobs: Ghosts, Wraiths
+    - Occurs: After Bonemass
+
+12. They Sought You Out...
+    - Trigger: "They sought you out."
+    - End: "The search is over."
+    - Mobs: Seekers, Seeker Broods
+    - Occurs: After Yagluth
+
+13. What's Up, Gjall?!
+    - Trigger: "What's up, Gjall?!"
+    - End: "Good bye Gjall."
+    - Mobs: Gjall, Ticks
+    - Occurs: After Yagluth
+
+14. The Undead Army Marches...
+    - Trigger: "The undead army marches."
+    - End: "The army retreats."
+    - Mobs: Charred Twitchers, Charred Marksmen, Charred Warriors
+    - Occurs: After The Queen
+
+15. The Dead Have Been Summoned...
+    - Trigger: "The dead have been summoned."
+    - End: "The dead lie still once more."
+    - Mobs: Monument of Torments
+    - Occurs: After The Queen
+
+16. You Stirred the Cauldron...
+    - Trigger: "You stirred the cauldron."
+    - End: "The cauldron calms."
+    - Mobs: Bats
+    - Occurs: After Bonemass and killing a Bat
+
+17. She's Hot on Your Tail!
+    - Trigger: "She's hot on your tail!"
+    - End: "She got burnt."
+    - Mobs: Brenna, Skeletons, Rancid remains
+    - Occurs: After returning Brass Chest to Hildir
+
+18. You Get the Chills...
+    - Trigger: "You get the chills..."
+    - End: "You can chill out."
+    - Mobs: Geirrhafa, Fenrings, Cultists
+    - Occurs: After returning Silver Chest to Hildir
+
+19. They Were Bros, Man...
+    - Trigger: "They were bros, man."
+    - End: "You broke the code... again."
+    - Mobs: Zil, Thungr, Fulings, Fuling Berserkers
+    - Occurs: After returning Bronze Chest to Hildir   

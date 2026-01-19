@@ -1,0 +1,7 @@
+name: ValheimRaids
+version: '1.0'
+main: net.obmc.valheimraids.ValheimRaids
+description: Simulates raids from Valheim
+api-version: '1.21.5'
+bootstrapper: net.obmc.valheimraids.ValheimRaidsBootstrap
+loader: net.obmc.valheimraids.ValheimRaidsLoader
